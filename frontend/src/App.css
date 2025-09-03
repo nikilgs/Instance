@@ -1,0 +1,85 @@
+/* NotesPage.css */
+
+/* Page basics */
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+  background: #f7f8fa;
+  color: #1f2937;
+  margin-left:0;
+  padding-left: 500px;
+}
+
+/* Container (targets your existing outer <div>) */
+div > h2 {
+  margin: 24px auto 12px;
+  max-width: 720px;
+  padding: 0 16px;
+}
+
+ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+  max-width: 720px;
+}
+
+/* Card-style list items */
+ul > li {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 10px 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+ul > li:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.07);
+  border-color: #d1d5db;
+}
+
+/* Title + content */
+ul > li > strong {
+  display: inline-block;
+  font-weight: 700;
+  margin-right: 6px;
+  color: #111827;
+}
+
+ul > li::marker {
+  content: none; /* ensure no bullets appear on some browsers */
+}
+
+/* Subtle divider for long content (optional) */
+ul > li + li {
+  scroll-margin-top: 12px; /* nice when deep-linking */
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px) {
+  ul, div > h2 {
+    padding: 0 12px;
+  }
+  ul > li {
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  body { background: #0b1220; color: #e5e7eb; }
+  ul > li {
+    background: #0f172a;
+    border-color: #1f2937;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.6);
+  }
+  ul > li:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.55);
+    border-color: #334155;
+  }
+  ul > li > strong { color: #f8fafc; }
+}
